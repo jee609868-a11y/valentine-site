@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #ff4e8a, #ff9a9e);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  padding: 40px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2rem;
+}
+
+button {
+  padding: 12px 30px;
+  margin: 15px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #00ff99;
+  color: black;
+}
+
+.no {
+  background: #ff3333;
+  color: white;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h1>💘 Valentine Keyboard Game 💘</h1>
+  <p>Press <b>Y</b> for YES ❤️</p>
+  <p>Press <b>N</b> for NO 💔</p>
+  <p style="margin-top:30px;">Are you ready?</p>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h1>💖 A Question For You 💖</h1>
+  <p>Will you be my Valentine?</p>
+  <button class="yes" onclick="next()">YES</button>
+  <button class="no" onclick="alert('No option is disabled 😜')">NO</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <h1>🌹 Congratulations 🌹</h1>
+  <p style="font-size:1.4rem;">
+    You have become the <b>Biggest Valentine</b> 💝
+  </p>
+  <p>You unlocked my heart forever ❤️</p>
+</div>
+
+<script>
+document.addEventListener("keydown", function(e) {
+  if (e.key.toLowerCase() === "y") {
+    goTo(2);
+  }
+  if (e.key.toLowerCase() === "n") {
+    alert("No is not allowed 😄");
+  }
+});
+
+function goTo(num) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen" + num).classList.add("active");
+}
+
+function next() {
+  goTo(3);
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
